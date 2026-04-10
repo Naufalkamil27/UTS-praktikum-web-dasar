@@ -1,0 +1,157 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --bg-body: #fdfdfd;
+    --bg-card: #ffffff;
+    --text-primary: #2c3e50;
+    --color-primary: #1a73e8; /* Biru UMSU */
+    --color-accent: #000000;
+    --border-color: #ddd;
+    --error-color: #e74c3c;
+    --transition-speed: 0.3s;
+}
+
+/* --- [Fitur Tambahan] Variabel Dark Mode --- */
+[data-theme="dark"] {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-primary: #ecf0f1;
+    --color-primary: #64b5f6;
+    --border-color: #444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* --- Layout Semantik --- */
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#dark-mode-toggle {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 15px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+#dark-mode-toggle:hover { background: white; color: var(--color-primary); }
+
+nav {
+    background-color: var(--color-accent);
+    padding: 0.5rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+section { margin-bottom: 3rem; }
+h2 { border-bottom: 2px solid var(--color-accent); padding-bottom: 10px; margin-bottom: 20px; }
+
+/* --- [SOAL 2] Flexbox Layout untuk Kartu Buku --- */
+.card-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Membolehkan bungkus */
+    gap: 25px;
+    justify-content: center; /* Memusatkan kartu */
+}
+
+.book-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 280px; /* Lebar kartu di desktop */
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.book-card:hover { transform: translateY(-5px); }
+
+/* --- [Fitur Tambahan] Styling Foto Buku --- */
+.book-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Memastikan gambar tidak gepeng */
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.book-card h3 { font-size: 1.2rem; margin: 10px 0; text-align: center; }
+.book-card p { font-weight: bold; color: var(--color-accent); margin-bottom: 15px; }
+
+.btn-remove {
+    background-color: var(--error-color);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: auto; /* Mendorong tombol ke bawah */
+}
+
+/* --- [SOAL 2] Media Query (Breakpoint 768px) --- */
+@media (max-width: 768px) {
+    .card-wrapper {
+        flex-direction: column; /* Vertikal di mobile */
+        align-items: center;
+    }
+    .book-card {
+        width: 100%; /* Kartu memenuhi lebar di mobile */
+        max-width: 400px;
+    }
+}
+
+/* --- Form & Validation Styling --- */
+form { max-width: 600px; margin: 0 auto; background: var(--bg-card); padding: 30px; border-radius: 8px; border: 1px solid var(--border-color); }
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: bold; }
+input[type="text"], input[type="email"], input[type="number"], select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+}
+.radio-group label { display: inline-block; margin-right: 20px; font-weight: normal; }
+.error-msg { color: var(--error-color); font-size: 0.85rem; margin-top: 5px; display: block; height: 1em;}
+.btn-submit { background-color: var(--color-primary); color: white; border: none; padding: 12px 20px; width: 100%; font-size: 1.1rem; border-radius: 4px; cursor: pointer; }
+.btn-submit:hover { opacity: 0.9; }

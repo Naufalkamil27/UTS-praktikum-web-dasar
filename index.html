@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Perpustakaan Digital UMSU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Digital Library</h1>
+            <button id="dark-mode-toggle">🌙</button>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#koleksi">Koleksi</a></li>
+            <li><a href="#pinjam">Pinjam Buku</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="koleksi">
+            <h2>Daftar Buku Populer</h2>
+            <div id="book-container" class="card-wrapper">
+                </div>
+        </section>
+
+        <hr>
+
+        <section id="pinjam">
+            <h2>Form Peminjaman Buku</h2>
+            <form id="loan-form">
+                <div class="form-group">
+                    <label for="nama_lengkap">Nama Lengkap:</label>
+                    <input type="text" id="nama_lengkap" name="nama_lengkap" placeholder="Nama sesuai KTP" required>
+                    <span class="error-msg" id="err-nama"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email_mhs">Email:</label>
+                    <input type="email" id="email_mhs" name="email_mhs" placeholder="contoh@gmail.com" required>
+                    <span class="error-msg" id="err-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="judul_buku">Pilih Buku:</label>
+                    <select id="judul_buku" name="judul_buku">
+                        <option value="Dilan">Dilan</option>
+                        <option value="Laskar_Pelangi">Laskar Pelangi</option>
+                        <option value="Bumi_Manusia">Bumi Manusia</option>
+                        <option value="Laut_Bercerita">Laut Bercerita</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="durasi_pinjam">Durasi Pinjam (Hari):</label>
+                    <input type="number" id="durasi_pinjam" name="durasi_pinjam" min="1" placeholder="Min. 1 hari" required>
+                    <span class="error-msg" id="err-durasi"></span>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label>Jenis Jaminan:</label>
+                    <label><input type="radio" name="jaminan" value="ktm" checked> KTM</label>
+                    <label><input type="radio" name="jaminan" value="ktp"> KTP</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Permohonan</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+          <div class="footer-kolom">
+          <h4 class="footer-judul-kolom">Kontak</h4>
+          <p class="footer-link"> 08123456789</p>
+          <p class="footer-link"> Digital library@gmail.com</p>
+        </div>
+        <p>&copy; 2026 Fakultas Ilmu Komputer dan Teknologi Informasi - UMSU</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
